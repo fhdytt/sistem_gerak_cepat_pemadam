@@ -1,0 +1,2 @@
+@media (max-width:1100px){#view-dispatch{flex-direction:column;overflow-y:auto}#sidebar,#right{width:100%;max-width:none;overflow:visible}#center{overflow:visible}.kpis{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
+@media (max-width:600px){.kpis{grid-template-columns:1fr}#app-header{gap:8px;padding:0 8px}.hdr-right #clock{display:none}}

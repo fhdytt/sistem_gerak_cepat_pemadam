@@ -1,0 +1,11 @@
+label.f{display:block;font-size:11px;color:var(--muted);font-weight:600;margin:8px 0 3px}
+input,select{width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #93c5fd;border-color:var(--blue)}
+.seg{display:flex;border:1px solid #cbd5e1;border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:7px 0;font-size:12px;color:var(--text);border-right:1px solid #e2e8f0}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--navy);color:#fff;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:0;border-radius:8px;padding:9px 12px;font-weight:700;font-size:12.5px}
+.btn.primary{background:var(--red-d);color:#fff}.btn.primary:hover{background:var(--red)}
+.btn.ghost{background:#fff;border:1px solid #cbd5e1;color:var(--text)}.btn.blue{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}.btn-row{display:flex;gap:8px;margin-top:12px}.btn-row .primary{flex:2}.btn-row .ghost{flex:1}

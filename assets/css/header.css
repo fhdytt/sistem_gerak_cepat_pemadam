@@ -1,0 +1,8 @@
+#app-header{height:var(--header-h);background:var(--navy);color:#fff;display:flex;align-items:center;gap:20px;padding:0 16px;flex-shrink:0}
+.brand{display:flex;align-items:baseline;gap:8px}.brand b{font-size:19px;letter-spacing:.14em}.brand span{font-size:11px;color:#94a3b8}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav button{background:none;border:0;color:#cbd5e1;padding:8px 14px;border-radius:7px;font-size:12.5px;font-weight:600}
+.nav button.active{background:rgba(255,255,255,.14);color:#fff}.nav button:hover{background:rgba(255,255,255,.08)}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:11.5px;color:#cbd5e1}
+.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;display:inline-block;margin-right:6px}
+.dot.on{background:#22c55e}.dot.off{background:#ef4444}

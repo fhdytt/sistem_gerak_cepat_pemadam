@@ -1,0 +1,25 @@
+import { $, $$, esc } from "../utils/helpers.js";
+import { dec, approx } from "../utils/formatters.js";
+import { map } from "../map/map_ini.js";
+import { bindVehiclePopover } from "../components/vehicle_popover.js";
+import { loadVehicleImage } from "../utils/vehicle_image.js";
+
+let bound = false;
+export function renderEmptyPanel() { $("#right").innerHTML = `<div class="panel empty">Rincian kendaraan akan tampil di sini.</div>`; }
+
+export function renderPanel(r) {
+  const total = r.ringkasan.total_unit;
+  const waves = r.gelombang.map((g) => {
+    const sub = g.gelombang === 1 ? `Pos Utama, tiba ${dec(g.eta_menit)} menit` : `${g.mobil_pompa_baik} pompa, tiba ${approx(g.eta_menit)}`;
+    const groups = g.kendaraan.map((k) => `<div class="grp">${esc(k.kelompok)} (${k.unit.length})</div>` +
+      k.unit.map((u) => `<div class="unit" data-jenis="${esc(u.jenis)}" data-plat="${esc(u.plat_nomor)}"><img class="thumb" alt=""><b>${esc(u.plat_nomor)}</b><span>${esc(u.jenis)}</span><em>${esc(u.kondisi)}</em></div>`).join("")).join("");
+    return `<div class="wave"><div class="wh" data-lat="${g.latitude}" data-lon="${g.longitude}"><b>▾ Gelombang ${g.gelombang}: ${esc(g.nama_pos)}</b><span>${esc(sub)}</span></div>${groups}</div>`;
+  }).join("");
+  const bant = ["ambulans", "komando"].map((k) => r.bantuan?.[k]).filter(Boolean).map((i) =>
+    `<div class="unit" data-jenis="${esc(i.jenis_kendaraan)}" data-plat="${esc(i.plat_nomor)}"><img class="thumb" alt=""><b>${esc(i.plat_nomor)}</b><span><b style="min-width:0">${esc(i.jenis_kendaraan)}</b>, ${esc(i.penempatan)}</span><span style="flex:none;font-weight:700">${approx(i.waktu_menit)}</span></div>`).join("");
+  if (!bound) { bindVehiclePopover($("#right")); bound = true; }
+  $("#right").innerHTML = `<div class="panel"><div class="ph"><b>Rincian kendaraan dikirim</b><span class="muted" style="font-size:11px">${total} unit dari ${r.gelombang.length} pos</span></div>${waves}
+    <div class="wave"><div class="wh"><b>▾ Bantuan pemadaman terdekat</b><span>Ambulans & komando</span></div>${bant || '<div class="muted">Tidak tersedia.</div>'}</div></div>`;
+  $$("#right .unit[data-jenis]").forEach((el) => loadVehicleImage(el.querySelector(".thumb"), el.dataset.jenis));
+  $$(".wh[data-lat]").forEach((el) => el.addEventListener("click", () => map.flyTo([+el.dataset.lat, +el.dataset.lon], 15, { duration: 0.5 })));
+}

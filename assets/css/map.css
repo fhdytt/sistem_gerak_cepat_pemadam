@@ -1,0 +1,18 @@
+.map-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;flex:1;min-height:380px;overflow:hidden}
+.map-head{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.map-head b{font-size:12.5px;color:var(--ink)}.map-head .tg{display:flex;gap:12px;font-size:11px}.map-head label{display:flex;align-items:center;gap:4px}
+.map-head input{width:auto}#map{flex:1;min-height:300px}.map-foot{padding:7px 12px;border-top:1px solid var(--line);font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.mk-badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mk-badge .n{background:var(--navy);color:#fff;border:2px solid #fff;border-radius:50%;width:21px;height:21px;line-height:17px;text-align:center;font-weight:700;font-size:10.5px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.mk-badge .l{color:var(--navy);font-weight:700;font-size:10.5px;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.mk-sup .n{border-radius:3px;width:17px;height:17px;line-height:14px;font-size:9.5px}
+.mk-inc{width:22px;height:22px;border-radius:50%;background:rgba(185,28,28,.25);display:flex;align-items:center;justify-content:center}
+.mk-inc i{width:11px;height:11px;border-radius:50%;background:var(--red);border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.legend{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:10px;line-height:1.7}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.toast-box{position:fixed;top:68px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:340px}
+.toast.error{background:var(--red-d)}.toast.ok{background:#166534}
+.loading{position:absolute;inset:0;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;z-index:800;font-weight:700;color:var(--navy)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:9998;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:12px;padding:18px;max-width:420px;width:90%}

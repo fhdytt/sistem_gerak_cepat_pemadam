@@ -1,0 +1,23 @@
+# Menjalankan frontend + backend sekaligus. Syarat: kedua repo berada BERDAMPINGAN di folder yang sama:
+#   <folder>/SIGAP-Backend   dan   <folder>/SIGAP-Sistem-Gerak-Cepat-Pemadam
+# Jalankan dari repo frontend:  docker compose -f docker-compose.fullstack.yml up --build
+# Lalu buka http://localhost:8080
+services:
+  backend:
+    build: ../SIGAP-Backend
+    image: sigap-backend
+    ports:
+      - "8000:8000"
+    environment:
+      SIGAP_CORS: "http://localhost:8080"
+    restart: unless-stopped
+  frontend:
+    build: .
+    image: sigap-frontend
+    ports:
+      - "8080:80"
+    environment:
+      SIGAP_API_BASE: "http://localhost:8000"
+    depends_on:
+      - backend
+    restart: unless-stopped

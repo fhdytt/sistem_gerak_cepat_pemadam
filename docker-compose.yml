@@ -1,0 +1,10 @@
+# Hanya frontend. Backend harus sudah berjalan (lihat repo "SIGAP - Backend"), alamatnya diisi di SIGAP_API_BASE.
+services:
+  frontend:
+    build: .
+    image: sigap-frontend
+    ports:
+      - "8080:80"
+    environment:
+      SIGAP_API_BASE: "http://localhost:8000"
+    restart: unless-stopped
