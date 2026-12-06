@@ -1,4 +1,4 @@
-#app{display:flex;flex-direction:column;height:100vh}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
 .view{display:none;flex:1;min-height:0}.view.active{display:flex}
 #view-dispatch{gap:12px;padding:12px}
 #sidebar{width:30%;min-width:290px;max-width:380px;overflow-y:auto}

@@ -13,7 +13,7 @@ function place(e) {
   const w = pop.offsetWidth || 190, h = pop.offsetHeight || 140, pad = 14;
   let x = e.clientX - w - pad, y = e.clientY - h / 2;
   if (x < 8) x = e.clientX + pad;
-  pop.style.left = `${Math.max(8, x)}px`; pop.style.top = `${Math.min(Math.max(8, y), innerHeight - h - 8)}px`;
+  pop.style.left = `${Math.min(Math.max(8, x), innerWidth - w - 8)}px`;
 }
 function show(el, e) {
   ensure(); const jenis = el.dataset.jenis;
