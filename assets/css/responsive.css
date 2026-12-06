@@ -50,7 +50,12 @@ button,select,input,.seg button{touch-action:manipulation}
   /* statistik */
   #view-stats{padding:12px;gap:12px}
   .st-head select{width:100%;min-width:0}
-  .grid2,.grid3{grid-template-columns:1fr}
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2>.panel,.grid3>.panel{min-width:0}
+  .heat th,.heat td{padding:4px 1px;font-size:9px;border-width:1px}
+  .heat tbody th{padding-right:4px;font-size:10px;white-space:normal;min-width:58px;line-height:1.2}
+  .cols{gap:3px}.cols .c{font-size:9px}
   .bars .bar span.n{width:105px!important}
   .tbl th,.tbl td{padding:6px 5px}
 

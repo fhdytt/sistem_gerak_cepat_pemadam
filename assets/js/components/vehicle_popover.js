@@ -24,9 +24,13 @@ function show(el, e) {
 const hide = () => pop && pop.classList.add("hidden");
 
 export function bindVehiclePopover(container) {
-  container.addEventListener("mouseover", (e) => { const u = e.target.closest(".unit[data-jenis]"); if (u) show(u, e); });
-  container.addEventListener("mousemove", (e) => { if (pop && !pop.classList.contains("hidden") && e.target.closest(".unit[data-jenis]")) place(e); });
-  container.addEventListener("mouseout", (e) => { if (e.target.closest(".unit[data-jenis]")) hide(); });
-  container.addEventListener("click", (e) => { const u = e.target.closest(".unit[data-jenis]"); if (u && matchMedia("(hover: none)").matches) show(u, e); else hide(); });
+  let touchAt = 0;
+  const fromTouch = () => Date.now() - touchAt < 800;
+  const row = (e) => e.target.closest(".unit[data-jenis]");
+  document.addEventListener("touchstart", (e) => { touchAt = Date.now(); if (!row(e)) hide(); }, { passive: true, capture: true });
+  container.addEventListener("mouseover", (e) => { const u = row(e); if (u && !fromTouch()) show(u, e); });
+  container.addEventListener("mousemove", (e) => { if (!fromTouch() && pop && !pop.classList.contains("hidden") && row(e)) place(e); });
+  container.addEventListener("mouseout", (e) => { if (row(e) && !fromTouch()) hide(); });
+  container.addEventListener("click", (e) => { const u = row(e); if (u && (fromTouch() || matchMedia("(hover: none)").matches)) show(u, e); else hide(); });
   document.addEventListener("scroll", hide, true);
 }
