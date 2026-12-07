@@ -19,12 +19,12 @@ export function renderPanel(r) {
   const bant = ["ambulans", "komando"].map((k) => r.bantuan?.[k]).filter(Boolean).map((i) =>
     `<div class="unit" data-jenis="${esc(i.jenis_kendaraan)}" data-plat="${esc(i.plat_nomor)}"><img class="thumb" alt=""><b>${esc(i.plat_nomor)}</b><span><b style="min-width:0">${esc(i.jenis_kendaraan)}</b>, ${esc(i.penempatan)}</span><span style="flex:none;font-weight:700">${approx(i.waktu_menit)}</span></div>`).join("");
 
-  // ===== Unit khusus (BARU) — harus di dalam renderPanel =====
+  // Unit khusus 
   const kh = r.unit_khusus || [];
-  const khusus = kh.length ? `<div class="wave"><div class="wh"><b>▾ Unit khusus: ${esc(r.objek?.label)}</b><span>sesuai jenis objek</span></div>` + kh.map((u) => {
+  const khusus = kh.length ? `<div class="wave"><div class="wh kh"><b>▾ Unit khusus: ${esc(r.objek?.label)}</b><span>sesuai jenis objek</span></div>` + kh.map((u) => {
     if (!u.tersedia) return `<div class="unit"><b class="sp">${esc(u.singkat)}</b><span>${esc(u.label)}</span><span class="badge bad">Tidak tersedia</span></div>`;
     const ket = u.sumber === "sudah_dikerahkan" ? `<span class="badge ok">Sudah ikut</span>` : `<span class="badge warn">+ ±${Math.round(u.waktu_menit)} mnt</span>`;
-    return `<div class="unit" data-jenis="${esc(u.jenis_kendaraan)}" data-plat="${esc(u.plat_nomor)}"><img class="thumb" alt=""><b>${esc(u.plat_nomor)}</b><span>${esc(u.label)} · ${esc(u.nama_pos)}</span>${ket}</div>`;
+    return `<div class="unit khusus" data-jenis="${esc(u.jenis_kendaraan)}" data-plat="${esc(u.plat_nomor)}"><img class="thumb" alt=""><b>${esc(u.plat_nomor)}</b><span>${esc(u.label)}<small>${esc(u.nama_pos)}</small></span>${ket}</div>`;
   }).join("") + `</div>` : "";
 
   if (!bound) { bindVehiclePopover($("#right")); bound = true; }
