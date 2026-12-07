@@ -14,7 +14,7 @@ export function renderPosLain(posList, excludeIds = new Set()) {
   });
 }
 
-export function renderDeployed(gelombang, bantuan) {
+export function renderDeployed(gelombang, bantuan, unitKhusus = []) {
   layers.marker.clearLayers();
   gelombang.forEach((g) => {
     const tip = `${esc(g.peran)}: ${esc(g.nama_pos)} (${dec(g.eta_menit)} mnt)`;
@@ -31,5 +31,17 @@ export function renderDeployed(gelombang, bantuan) {
     L.marker([g.lat, g.lon], { icon: L.divIcon({ className: "", iconSize: [195, 20], iconAnchor: [8, 8],
       html: `<div class="mk-badge mk-sup">${html}<span class="l">${esc(g.label)}</span></div>` }) })
       .bindTooltip(`${esc(g.label)}: ${g.tips.join(", ")}`).addTo(layers.marker);
+  });
+
+  const khusus = {};
+  (unitKhusus || []).filter((u) => u.sumber === "tambahan" && u.latitude != null).forEach((u) => {
+    const e = (khusus[u.pos_id] ??= { lat: u.latitude, lon: u.longitude, label: u.nama_pos, codes: [], tips: [] });
+    e.codes.push(u.singkat); e.tips.push(`${esc(u.label)} (${esc(u.plat_nomor)}, ±${Math.round(u.waktu_menit)} mnt)`);
+  });
+  Object.values(khusus).forEach((g) => {
+    const html = g.codes.map((c) => `<span class="n">${esc(c)}</span>`).join("");
+    L.marker([g.lat, g.lon], { icon: L.divIcon({ className: "", iconSize: [195, 20], iconAnchor: [8, 8],
+      html: `<div class="mk-badge mk-sup mk-khusus">${html}<span class="l">${esc(g.label)}</span></div>` }) })
+      .bindTooltip(`Unit khusus dari ${esc(g.label)}: ${g.tips.join(", ")}`).addTo(layers.marker);
   });
 }

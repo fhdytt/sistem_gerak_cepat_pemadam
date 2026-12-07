@@ -18,6 +18,13 @@ export function renderDashboard(r) {
       <span class="badge ${r.spm.memenuhi ? "ok" : "bad"}">${esc(r.spm.label)}</span>
       <div class="sub">Lancar ${dec(r.eta.lancar)} mnt · Padat ${dec(r.eta.padat)} mnt</div>
     </div>
+    <div class="ruler">
+      <div class="lim">Batas SPM ${Math.round(r.spm.batas_menit)} menit</div>
+      <div class="track"><i></i><div class="spm"></div>
+        <div class="lb" style="left:${pl}%;color:#cbd5e1">Lancar ${dec(r.eta.lancar)}</div><div class="pt l" style="left:${pl}%"></div>
+        <div class="lb" style="left:${pp}%;color:#fff">Padat ${dec(r.eta.padat)}</div><div class="pt p" style="left:${pp}%"></div></div>
+      <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 menit</span></div>
+    </div>
   </div>`;
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="t">ETA terjauh</div><div class="v">${approx(r.eta.terjauh).replace(" menit", "")} <small>menit</small></div><div class="s">Pos pendukung terakhir tiba</div></div>

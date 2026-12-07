@@ -6,6 +6,7 @@
 .mk-badge .n{background:var(--navy);color:#fff;border:2px solid #fff;border-radius:50%;width:21px;height:21px;line-height:17px;text-align:center;font-weight:700;font-size:10.5px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 .mk-badge .l{color:var(--navy);font-weight:700;font-size:10.5px;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .mk-sup .n{border-radius:3px;width:17px;height:17px;line-height:14px;font-size:9.5px}
+.mk-khusus .n{background:var(--amber)}.mk-khusus .l{color:#92400e}
 .mk-inc{width:22px;height:22px;border-radius:50%;background:rgba(185,28,28,.25);display:flex;align-items:center;justify-content:center}
 .mk-inc i{width:11px;height:11px;border-radius:50%;background:var(--red);border:2.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 .legend{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:10px;line-height:1.7}

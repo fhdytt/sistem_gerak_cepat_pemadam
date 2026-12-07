@@ -14,7 +14,7 @@ import { renderRoutes, setIncident } from "./map/route_layer.js";
 import { renderKelurahanPrioritas, renderBatasKelurahan } from "./map/edge_layer.js";
 import { fitToDispatch, bindToggle, onMapClick } from "./map/map_control.js";
 import { hitungPengerahan } from "./api/dispatch_api.js";
-import { getPos, getKelurahan } from "./api/map_api.js";
+import { getPos, getKelurahan, getObjek } from "./api/map_api.js";
 import { initFilter, getAlamat } from "./features/filter.js";
 import { initNodeSearch } from "./features/node_search.js";
 import { renderDashboard, renderEmptyDashboard } from "./features/dashboard.js";
@@ -40,11 +40,11 @@ function buildPayload() {
   if (state.metode === "alamat") {
     const a = getAlamat(), err = validateAlamat(a);
     if (err) throw new Error(err);
-    return { alamat: a, kondisi: state.kondisi, target_pompa: state.pompa };
+    return { alamat: a, kondisi: state.kondisi, target_pompa: state.pompa, objek: $("#f-objek").value };
   }
   const lat = parseFloat($("#f-lat").value), lon = parseFloat($("#f-lon").value), err = validateKoordinat(lat, lon);
   if (err) throw new Error(err);
-  return { lat, lon, kondisi: state.kondisi, target_pompa: state.pompa };
+  return { lat, lon, kondisi: state.kondisi, target_pompa: state.pompa, objek: $("#f-objek").value };
 }
 
 function showResult(r) {
@@ -52,13 +52,22 @@ function showResult(r) {
   const { lat, lon } = r.lokasi;
   setPoint(lat, lon);
   const ids = new Set(r.gelombang.map((g) => g.pos_id));
-  renderPosLain(state.pos, ids); renderDeployed(r.gelombang, r.bantuan); renderRoutes(r.gelombang);
+  renderPosLain(state.pos, ids); renderDeployed(r.gelombang, r.bantuan, r.unit_khusus); renderRoutes(r.gelombang, r.unit_khusus);
   renderBatasKelurahan(r.lokasi.kelurahan?.geometry);
-  renderDashboard(r); renderPanel(r); fitToDispatch(lat, lon, r.gelombang);
+  renderDashboard(r); renderPanel(r); fitToDispatch(lat, lon, r.gelombang, r.unit_khusus);
   const kel = r.lokasi.kelurahan?.nama || "-";
   state.log.unshift({ waktu: jam(), kel, ok: r.spm.memenuhi, label: r.spm.label });
   $("#loc-read").innerHTML = `<div class="loc-read"><b>Lokasi terbaca:</b> ${esc(r.lokasi.teks)}<br><span class="muted">Titik: ${lat.toFixed(6)}, ${lon.toFixed(6)} · Ruas: ${esc(r.lokasi.ruas)}</span></div>`;
   $("#log").innerHTML = state.log.slice(0, 5).map((x) => `<div class="log-row"><span class="muted">${esc(x.waktu)}</span><b>${esc(x.kel)}</b><span class="badge ${x.ok ? "ok" : "bad"}">${esc(x.label)}</span></div>`).join("");
+}
+
+async function initObjek() {
+  try {
+    const daftar = await getObjek(), sel = $("#f-objek");
+    sel.innerHTML = daftar.map((o) => `<option value="${esc(o.kode)}">${esc(o.label)}</option>`).join("");
+    const info = () => { const o = daftar.find((x) => x.kode === sel.value); $("#objek-info").textContent = o?.kebutuhan.length ? `Unit khusus dicari: ${o.kebutuhan.join(", ")}` : ""; };
+    sel.addEventListener("change", info); info();
+  } catch { $("#box-objek").classList.add("hidden"); }
 }
 
 async function main() {
@@ -80,7 +89,7 @@ async function main() {
     else toast("Belum ada titik koordinat.", "error");
   });
   try {
-    await initFilter(); initNodeSearch();
+    await initFilter(); initNodeSearch(); await initObjek();
     state.pos = await getPos(); renderPosLain(state.pos);
     initRoutePlanner(state.pos, () => state.point, () => state.kondisi);
   } catch (e) { notifyError(e); }

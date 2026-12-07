@@ -22,6 +22,9 @@ export function mountSidebar() {
       <div class="muted" style="font-size:10.5px;margin-top:5px">Atau klik langsung pada peta / seret penanda kejadian.</div>
     </div>
 
+    <div id="box-objek"><label class="f">Jenis objek terbakar</label><select id="f-objek"><option value="umum">Umum / permukiman</option></select>
+    <div id="objek-info" class="muted" style="font-size:10.5px;margin-top:4px"></div></div>
+
     <label class="f">Target mobil pompa</label><div class="seg" id="seg-pompa">${[1,2,3,4,5,6,7,8].map((n) => `<button data-v="${n}" class="${n === 5 ? "on" : ""}">${n}</button>`).join("")}</div>
     <label class="f">Lalu lintas</label><div class="seg" id="seg-lalin"><button class="on" data-v="padat">Padat (jam sibuk)</button><button data-v="lancar">Lancar (normal)</button></div>
 
