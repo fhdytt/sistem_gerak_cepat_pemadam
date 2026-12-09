@@ -3,7 +3,7 @@ import { dec, approx } from "../utils/formatters.js";
 import { RULER_MAX } from "../config.js";
 
 export function renderEmptyDashboard() {
-  $("#banner").innerHTML = `<div class="banner"><div><div class="pos">Belum ada perhitungan</div><div class="eta"><small>Isi laporan kejadian lalu tekan “Hitung pengerahan”.</small></div></div></div>`;
+  $("#banner").innerHTML = `<div class="bg-navy text-white rounded-[10px] px-4.5 py-3.5 flex justify-between items-center gap-4.5 flex-wrap max-md:px-3.5 max-md:py-3"><div><div class="text-[11.5px] text-slate-300">Belum ada perhitungan</div><div class="text-[30px] font-extrabold leading-[1.1] my-0.5 max-md:text-[26px]"><small class="text-[13px] font-normal text-slate-300">Isi laporan kejadian lalu tekan “Hitung pengerahan”.</small></div></div></div>`;
   $("#kpis").innerHTML = "";
 }
 
@@ -11,19 +11,24 @@ export function renderDashboard(r) {
   const u = r.gelombang[0], s = r.ringkasan, b = r.bantuan || {};
   const pl = clamp((r.eta.lancar / RULER_MAX) * 100, 5, 95), pp = clamp((r.eta.padat / RULER_MAX) * 100, 5, 95);
   $("#banner").innerHTML = `
-  <div class="banner">
+  <div class="bg-navy text-white rounded-[10px] px-4.5 py-3.5 flex justify-between items-center gap-4.5 flex-wrap shadow-sm max-md:px-3.5 max-md:py-3">
     <div>
-      <div class="pos">Pos Utama: <b>${esc(u.nama_pos)}</b></div>
-      <div class="eta">${dec(r.eta.utama)} <small>menit saat lalu lintas ${esc(r.kondisi)}</small></div>
+      <div class="text-[11.5px] text-slate-300">Pos Utama: <b>${esc(u.nama_pos)}</b></div>
+      <div class="text-[30px] font-extrabold leading-[1.1] my-0.5 max-md:text-[26px]">${dec(r.eta.utama)} <small class="text-[13px] font-normal text-slate-300">menit saat lalu lintas ${esc(r.kondisi)}</small></div>
       <span class="badge ${r.spm.memenuhi ? "ok" : "bad"}">${esc(r.spm.label)}</span>
-      <div class="sub">Lancar ${dec(r.eta.lancar)} mnt · Padat ${dec(r.eta.padat)} mnt</div>
+      <div class="text-[11px] text-slate-400 mt-1">Lancar ${dec(r.eta.lancar)} mnt · Padat ${dec(r.eta.padat)} mnt</div>
     </div>
-    <div class="ruler">
-      <div class="lim">Batas SPM ${Math.round(r.spm.batas_menit)} menit</div>
-      <div class="track"><i></i><div class="spm"></div>
-        <div class="lb" style="left:${pl}%;color:#cbd5e1">Lancar ${dec(r.eta.lancar)}</div><div class="pt l" style="left:${pl}%"></div>
-        <div class="lb" style="left:${pp}%;color:#fff">Padat ${dec(r.eta.padat)}</div><div class="pt p" style="left:${pp}%"></div></div>
-      <div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 menit</span></div>
+    <div class="min-w-[230px] max-w-[290px] flex-1">
+      <div class="text-right text-[11px] font-semibold text-red-300 mb-1.5">Batas SPM ${Math.round(r.spm.batas_menit)} menit</div>
+      <div class="relative h-[22px] flex items-center">
+        <i class="block w-full h-[3px] bg-white/20 rounded-xs"></i>
+        <div class="absolute left-[75%] top-0 bottom-0 w-0.5 bg-red-400"></div>
+        <div class="absolute -top-3.5 -translate-x-1/2 text-[10px] font-bold whitespace-nowrap text-slate-300" style="left:${pl}%">Lancar ${dec(r.eta.lancar)}</div>
+        <div class="absolute top-1/2 w-2.5 h-2.5 rounded-full -translate-x-1/2 -translate-y-1/2 border-2 border-white bg-navy" style="left:${pl}%"></div>
+        <div class="absolute -top-3.5 -translate-x-1/2 text-[10px] font-bold whitespace-nowrap text-white" style="left:${pp}%">Padat ${dec(r.eta.padat)}</div>
+        <div class="absolute top-1/2 w-2.5 h-2.5 rounded-full -translate-x-1/2 -translate-y-1/2 border-2 border-white bg-white" style="left:${pp}%"></div>
+      </div>
+      <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 menit</span></div>
     </div>
   </div>`;
   $("#kpis").innerHTML = `

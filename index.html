@@ -8,33 +8,33 @@
 <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
-<div id="app">
-  <header id="app-header"></header>
+<div id="app" class="flex flex-col h-dvh">
+  <header id="app-header" class="h-14 bg-navy text-white flex items-center gap-5 px-4 shrink-0 max-md:gap-2.5 max-md:px-2.5 max-sm:gap-2 max-sm:px-2"></header>
 
-  <main id="view-dispatch" class="view active">
-    <aside id="sidebar"></aside>
-    <section id="center">
+  <main id="view-dispatch" class="view active gap-3 p-3 max-[1100px]:flex-col max-[1100px]:overflow-y-auto max-md:p-2 max-md:gap-2">
+    <aside id="sidebar" class="w-[30%] min-w-[290px] max-w-[380px] overflow-y-auto max-[1100px]:w-full max-[1100px]:max-w-none max-[1100px]:overflow-visible"></aside>
+    <section id="center" class="flex-1 min-w-0 flex flex-col gap-2.5 overflow-y-auto max-[1100px]:overflow-visible">
       <div id="banner"></div>
-      <div id="kpis" class="kpis"></div>
-      <div class="map-card" style="position:relative">
-        <div class="map-head">
-          <b>Peta pengerahan</b>
-          <span class="muted" style="font-size:10.5px">Garis tegas: Pos Utama · Garis putus: pos pendukung · Klik peta untuk memilih titik</span>
-          <span class="tg">
-            <label><input type="checkbox" id="tg-pos" checked>Semua pos</label>
-            <label><input type="checkbox" id="tg-kel">Prioritas kelurahan</label>
+      <div id="kpis" class="grid grid-cols-4 gap-2 max-[1100px]:grid-cols-2 max-md:gap-1.5 max-[600px]:grid-cols-1 max-md:grid-cols-2 max-[380px]:grid-cols-1"></div>
+      <div class="map-card relative bg-white border border-slate-200 rounded-[10px] flex flex-col flex-1 min-h-[380px] overflow-hidden shadow-xs max-md:min-h-[62dvh]">
+        <div class="map-head px-3 py-2.5 flex justify-between items-center gap-2 border-b border-slate-200 flex-wrap">
+          <b class="text-[12.5px] text-slate-900">Peta pengerahan</b>
+          <span class="text-slate-500 text-[10.5px] max-md:hidden">Garis tegas: Pos Utama · Garis putus: pos pendukung · Klik peta untuk memilih titik</span>
+          <span class="tg flex gap-3 text-[11px] max-md:gap-4 max-md:text-xs">
+            <label class="flex items-center gap-1 cursor-pointer max-md:py-1"><input type="checkbox" id="tg-pos" checked class="w-auto max-md:w-[18px] max-md:h-[18px]">Semua pos</label>
+            <label class="flex items-center gap-1 cursor-pointer max-md:py-1"><input type="checkbox" id="tg-kel" class="w-auto max-md:w-[18px] max-md:h-[18px]">Prioritas kelurahan</label>
           </span>
         </div>
-        <div id="map"></div>
-        <div class="map-foot" id="map-foot"></div>
+        <div id="map" class="flex-1 min-h-[300px] max-md:min-h-[320px]"></div>
+        <div class="map-foot px-3 py-1.5 border-t border-slate-200 text-[11px] flex gap-2.5 flex-wrap" id="map-foot"></div>
       </div>
     </section>
-    <aside id="right"></aside>
+    <aside id="right" class="w-[26%] min-w-[270px] max-w-[360px] overflow-y-auto max-[1100px]:w-full max-[1100px]:max-w-none max-[1100px]:overflow-visible"></aside>
   </main>
 
-  <main id="view-stats" class="view"></main>
+  <main id="view-stats" class="view p-4 overflow-y-auto flex-col gap-3.5 max-md:p-3 max-md:gap-3"></main>
 </div>
-<div class="toast-box" id="toasts"></div>
+<div class="toast-box fixed top-[68px] right-4 z-[9999] flex flex-col gap-2 max-md:top-[calc(var(--header-h)+8px)] max-md:left-2.5 max-md:right-2.5" id="toasts"></div>
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script src="env.js"></script>
 <script type="module" src="assets/js/app.js"></script>

@@ -6,7 +6,7 @@ import { loadVehicleImage } from "../utils/vehicle_image.js";
 
 let bound = false;
 
-export function renderEmptyPanel() { $("#right").innerHTML = `<div class="panel empty">Rincian kendaraan akan tampil di sini.</div>`; }
+export function renderEmptyPanel() { $("#right").innerHTML = `<div class="panel p-6 text-center text-slate-500">Rincian kendaraan akan tampil di sini.</div>`; }
 
 export function renderPanel(r) {
   const total = r.ringkasan.total_unit;

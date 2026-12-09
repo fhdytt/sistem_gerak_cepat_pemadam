@@ -4,8 +4,16 @@
   "private": true,
   "description": "SIGAP - Sistem Gerak Cepat Pemadam",
   "scripts": {
-    "start": "node scripts/serve.js",
-    "build": "node scripts/build.js"
+    "dev:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/main.css --watch",
+    "build:css": "tailwindcss -i assets/css/tailwind.css -o assets/css/main.css --minify",
+    "start": "npm run build:css && node scripts/serve.js",
+    "build": "npm run build:css && node scripts/build.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
 }

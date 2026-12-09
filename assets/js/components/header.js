@@ -4,10 +4,10 @@ import { health } from "../api/dispatch_api.js";
 
 export function mountHeader() {
   $("#app-header").innerHTML = `
-    <img class="brand-logo" src="/assets/images/LogoPemadam.png" style="width:80px;height:60px">
-    <div class="brand"><b>SIGAP</b><span>Sistem Gerak Cepat Pemadam · DKI Jakarta</span></div>
-    <nav class="nav"><button data-view="dispatch" class="active">Pengerahan</button><button data-view="stats">Statistik</button></nav>
-    <div class="hdr-right"><span><i class="dot" id="api-dot"></i><span id="api-txt">Menghubungkan…</span></span><span id="clock"></span></div>`;
+    <img class="brand-logo w-20 h-[60px] max-md:w-10 max-md:h-[34px] max-md:object-contain" src="/assets/images/LogoPemadam.png">
+    <div class="brand flex items-baseline gap-2"><b class="text-[19px] tracking-[0.14em] max-md:text-base">SIGAP</b><span class="text-[11px] text-slate-400 max-[1100px]:hidden">Sistem Gerak Cepat Pemadam · DKI Jakarta</span></div>
+    <nav class="nav flex gap-1 ml-3 max-md:hidden"><button data-view="dispatch" class="active">Pengerahan</button><button data-view="stats">Statistik</button></nav>
+    <div class="hdr-right ml-auto flex items-center gap-3.5 text-[11.5px] text-slate-300 max-md:min-w-0 max-md:flex-1 max-md:justify-end max-md:gap-2 max-md:text-[11px]"><span class="max-md:min-w-0 max-md:flex max-md:items-center"><i class="dot" id="api-dot"></i><span id="api-txt" class="whitespace-nowrap overflow-hidden text-ellipsis max-md:max-w-[150px] max-[380px]:max-w-[110px]">Menghubungkan…</span></span><span id="clock" class="max-[600px]:hidden"></span></div>`;
   $$(".nav button").forEach((b) => b.addEventListener("click", () => {
     $$(".nav button").forEach((x) => x.classList.toggle("active", x === b));
     $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${b.dataset.view}`));
