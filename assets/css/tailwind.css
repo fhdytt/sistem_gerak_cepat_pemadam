@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @source "../../index.html";
 @source "../js/**/*.js";
 
@@ -6,8 +7,16 @@
   --navy: #162235;
   --navy-2: #1e2d44;
   --ink: #0f172a;
+  --muted: #64748b;
+  --grid-line: #eef2f7;
   --red-d: #991b1b;
   --header-h: 56px;
+}
+
+.dark {
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --grid-line: #1e293b;
 }
 
 @theme {
@@ -30,13 +39,14 @@
     color: #334155;
     font-size: 13px;
     -webkit-tap-highlight-color: transparent;
+    @apply transition-colors duration-200 dark:bg-slate-950 dark:text-slate-200;
   }
 
   h1,
   h2,
   h3 {
     margin: 0;
-    color: #0f172a;
+    color: var(--ink);
   }
 
   button {
@@ -60,7 +70,7 @@
   }
 
   .muted {
-    @apply text-slate-500;
+    @apply text-slate-500 dark:text-slate-400;
   }
 
   .badge {
@@ -96,21 +106,21 @@
 
   /* Forms & segmented controls */
   label.f {
-    @apply block text-[11px] text-slate-500 font-semibold mt-2 mb-1 md:text-[11px] max-md:text-xs;
+    @apply block text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-2 mb-1 md:text-[11px] max-md:text-xs;
   }
   input,
   select {
-    @apply w-full px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-900 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:border-blue-600 max-md:text-base max-md:py-2.5 max-md:px-3;
+    @apply w-full px-2.5 py-1.5 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-300 dark:focus:ring-blue-500/40 focus:border-blue-600 max-md:text-base max-md:py-2.5 max-md:px-3;
   }
 
   .seg {
-    @apply flex border border-slate-300 rounded-lg overflow-hidden bg-white;
+    @apply flex border border-slate-300 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-800;
   }
   .seg button {
-    @apply flex-1 border-0 bg-white py-1.5 text-xs text-slate-700 border-r border-slate-200 last:border-r-0 transition-all duration-150 hover:bg-slate-50 max-md:min-h-[42px] max-md:text-[13px];
+    @apply flex-1 border-0 bg-white dark:bg-slate-800 py-1.5 text-xs text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-700 last:border-r-0 transition-all duration-150 hover:bg-slate-50 dark:hover:bg-slate-700/70 max-md:min-h-[42px] max-md:text-[13px];
   }
   .seg button.on {
-    @apply bg-navy text-white font-bold hover:bg-navy;
+    @apply bg-navy dark:bg-blue-600 text-white font-bold hover:bg-navy dark:hover:bg-blue-600;
   }
 
   .btn {
@@ -120,74 +130,74 @@
     @apply bg-fire-dark text-white hover:bg-fire shadow-xs;
   }
   .btn.ghost {
-    @apply bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400;
+    @apply bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-slate-400 dark:hover:border-slate-600;
   }
   .btn.blue {
     @apply bg-blue-600 text-white hover:bg-blue-700 shadow-xs;
   }
 
   .loc-read {
-    @apply bg-slate-50 border-l-[3px] border-navy px-2.5 py-1.5 rounded text-[11px] mt-2;
+    @apply bg-slate-50 dark:bg-slate-800/80 border-l-[3px] border-navy dark:border-blue-500 px-2.5 py-1.5 rounded text-[11px] mt-2;
   }
 
   /* Cards & Panels */
   .side-card {
-    @apply bg-white border border-slate-200 rounded-[10px] p-3 mb-2.5 shadow-xs transition-shadow duration-200 hover:shadow-sm max-md:p-3.5;
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[10px] p-3 mb-2.5 shadow-xs transition-shadow duration-200 hover:shadow-sm max-md:p-3.5;
   }
   .side-card h3 {
     @apply text-[13px] font-bold mb-2;
   }
   .log-row {
-    @apply flex justify-between gap-2 py-1 border-b border-slate-100 text-[11px] items-center;
+    @apply flex justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800 text-[11px] items-center;
   }
 
   .panel {
-    @apply bg-white border border-slate-200 rounded-[10px] px-3.5 py-3 shadow-xs;
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[10px] px-3.5 py-3 shadow-xs;
   }
   .panel .ph {
     @apply flex justify-between items-center mb-2;
   }
   .panel .ph b {
-    @apply text-[13px] text-slate-900;
+    @apply text-[13px] text-slate-900 dark:text-slate-100;
   }
 
   .kpi {
-    @apply bg-white border border-slate-200 rounded-[9px] px-3 py-2.5 shadow-xs transition-all duration-150 hover:border-slate-300 hover:shadow-sm max-md:px-2.5 max-md:py-2;
+    @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[9px] px-3 py-2.5 shadow-xs transition-all duration-150 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm max-md:px-2.5 max-md:py-2;
   }
   .kpi.warn {
     @apply border-l-4 border-l-fire;
   }
   .kpi .t {
-    @apply text-[11px] text-slate-500;
+    @apply text-[11px] text-slate-500 dark:text-slate-400;
   }
   .kpi .v {
-    @apply text-lg font-extrabold text-slate-900 my-0.5 max-md:text-base;
+    @apply text-lg font-extrabold text-slate-900 dark:text-white my-0.5 max-md:text-base;
   }
   .kpi .v small {
-    @apply text-xs font-medium text-slate-500;
+    @apply text-xs font-medium text-slate-500 dark:text-slate-400;
   }
   .kpi .s {
-    @apply text-[10.5px] text-slate-500;
+    @apply text-[10.5px] text-slate-500 dark:text-slate-400;
   }
   .kpi .line {
     @apply flex justify-between text-[11px] mt-1;
   }
   .kpi .line b {
-    @apply text-black;
+    @apply text-black dark:text-white;
   }
 
   /* Dispatch Panel */
   .wave {
-    @apply border-t border-slate-100 pt-2 mt-2;
+    @apply border-t border-slate-100 dark:border-slate-800 pt-2 mt-2;
   }
   .wave .wh {
-    @apply flex justify-between items-baseline gap-1.5 mb-1 cursor-pointer rounded px-1 -mx-1 py-0.5 transition-colors hover:bg-slate-50 max-md:py-1 max-md:flex-wrap;
+    @apply flex justify-between items-baseline gap-1.5 mb-1 cursor-pointer rounded px-1 -mx-1 py-0.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/70 max-md:py-1 max-md:flex-wrap;
   }
   .wave .wh b {
-    @apply text-xs text-slate-900;
+    @apply text-xs text-slate-900 dark:text-slate-100;
   }
   .wave .wh span {
-    @apply text-[10.5px] text-slate-500;
+    @apply text-[10.5px] text-slate-500 dark:text-slate-400;
   }
   .wave .wh.kh {
     @apply block;
@@ -196,28 +206,28 @@
     @apply block mt-0.5;
   }
   .grp {
-    @apply text-[10.5px] font-semibold text-slate-500 mt-1 mb-0.5;
+    @apply text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 mt-1 mb-0.5;
   }
   .unit {
-    @apply flex justify-between gap-2 py-1 border-b border-dashed border-slate-100 text-[11.5px] transition-colors max-md:py-2 max-md:items-center;
+    @apply flex justify-between gap-2 py-1 border-b border-dashed border-slate-100 dark:border-slate-800 text-[11.5px] transition-colors max-md:py-2 max-md:items-center;
   }
   .unit b {
-    @apply min-w-[78px] text-slate-900;
+    @apply min-w-[78px] text-slate-900 dark:text-slate-100;
   }
   .unit b.sp {
-    @apply min-w-[78px] text-amber-600;
+    @apply min-w-[78px] text-amber-600 dark:text-amber-400;
   }
   .unit span {
     @apply flex-1;
   }
   .unit em {
-    @apply not-italic text-green-700 font-semibold text-[10.5px];
+    @apply not-italic text-green-700 dark:text-green-400 font-semibold text-[10.5px];
   }
   .unit[data-jenis] {
-    @apply cursor-help rounded px-1 -mx-1 hover:bg-slate-100;
+    @apply cursor-help rounded px-1 -mx-1 hover:bg-slate-100 dark:hover:bg-slate-800;
   }
   .unit .thumb {
-    @apply w-[26px] h-[15px] object-cover rounded-[3px] flex-none self-center bg-slate-100 max-md:w-[34px] max-md:h-[20px];
+    @apply w-[26px] h-[15px] object-cover rounded-[3px] flex-none self-center bg-slate-100 dark:bg-slate-800 max-md:w-[34px] max-md:h-[20px];
   }
   .unit .badge {
     @apply flex-none self-center whitespace-nowrap;
@@ -232,21 +242,21 @@
     @apply min-w-[72px];
   }
   .unit.khusus span small {
-    @apply block text-slate-500 text-[10.5px] mt-px;
+    @apply block text-slate-500 dark:text-slate-400 text-[10.5px] mt-px;
   }
 
   /* Vehicle Popover */
   .veh-pop {
-    @apply fixed z-[9997] w-[190px] bg-white border border-slate-200 rounded-[10px] p-1.5 shadow-xl pointer-events-none transition-opacity duration-150;
+    @apply fixed z-[9997] w-[190px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-[10px] p-1.5 shadow-xl pointer-events-none transition-opacity duration-150;
   }
   .veh-pop img {
-    @apply w-full h-auto aspect-video object-cover rounded-md block bg-slate-100;
+    @apply w-full h-auto aspect-video object-cover rounded-md block bg-slate-100 dark:bg-slate-800;
   }
   .veh-pop .cap {
-    @apply px-1 pt-1.5 pb-0.5 text-[11px] leading-snug text-slate-900;
+    @apply px-1 pt-1.5 pb-0.5 text-[11px] leading-snug text-slate-900 dark:text-slate-100;
   }
   .veh-pop .cap span {
-    @apply text-slate-500;
+    @apply text-slate-500 dark:text-slate-400;
   }
 
   /* Leaflet Markers & Legend */
@@ -276,7 +286,7 @@
     @apply w-[11px] h-[11px] rounded-full bg-fire border-[2.5px] border-white shadow-md;
   }
   .legend {
-    @apply bg-white/95 backdrop-blur-xs border border-slate-200 rounded-lg px-2.5 py-1.5 text-[10px] leading-[1.7] shadow-sm max-md:text-[9px] max-md:px-2 max-md:py-1 max-md:leading-[1.5];
+    @apply bg-white/95 dark:bg-slate-900/95 dark:text-slate-200 backdrop-blur-xs border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-[10px] leading-[1.7] shadow-sm max-md:text-[9px] max-md:px-2 max-md:py-1 max-md:leading-[1.5];
   }
   .legend i {
     @apply inline-block w-2 h-2 rounded-full mr-1.5;
@@ -284,7 +294,7 @@
 
   /* Toast & Modal */
   .toast {
-    @apply bg-navy text-white px-3.5 py-2.5 rounded-lg text-xs shadow-lg max-w-[340px] max-md:max-w-none animate-[toast-in_0.2s_ease-out];
+    @apply bg-navy dark:bg-slate-800 text-white px-3.5 py-2.5 rounded-lg text-xs shadow-lg max-w-[340px] max-md:max-w-none animate-[toast-in_0.2s_ease-out];
   }
   .toast.error {
     @apply bg-fire-dark;
@@ -293,10 +303,10 @@
     @apply bg-green-800;
   }
   .modal-bg {
-    @apply fixed inset-0 bg-slate-900/50 backdrop-blur-[1px] z-[9998] flex items-center justify-center;
+    @apply fixed inset-0 bg-slate-900/50 dark:bg-black/65 backdrop-blur-[1px] z-[9998] flex items-center justify-center;
   }
   .modal {
-    @apply bg-white rounded-xl p-4.5 max-w-[420px] w-[90%] max-md:w-[calc(100%-32px)] shadow-2xl;
+    @apply bg-white dark:bg-slate-900 dark:border dark:border-slate-800 rounded-xl p-4.5 max-w-[420px] w-[90%] max-md:w-[calc(100%-32px)] shadow-2xl;
   }
 
   /* Statistics Charts & Tables */
@@ -329,19 +339,19 @@
   }
   .heat th,
   .heat td {
-    @apply px-1 py-1.5 text-center text-[10.5px] border-2 border-white max-md:px-[1px] max-md:py-1 max-md:text-[9px] max-md:border;
+    @apply px-1 py-1.5 text-center text-[10.5px] border-2 border-white dark:border-slate-900 max-md:px-[1px] max-md:py-1 max-md:text-[9px] max-md:border;
   }
   .heat th {
-    @apply text-slate-500 font-semibold;
+    @apply text-slate-500 dark:text-slate-400 font-semibold;
   }
   .heat tbody th {
-    @apply text-left whitespace-nowrap pr-2 text-slate-900 max-md:pr-1 max-md:text-[10px] max-md:whitespace-normal max-md:min-w-[58px] max-md:leading-tight;
+    @apply text-left whitespace-nowrap pr-2 text-slate-900 dark:text-slate-200 max-md:pr-1 max-md:text-[10px] max-md:whitespace-normal max-md:min-w-[58px] max-md:leading-tight;
   }
   .tbl th {
-    @apply text-[10.5px] text-slate-500 text-left px-2 py-1.5 border-b border-slate-200 max-md:px-1.5;
+    @apply text-[10.5px] text-slate-500 dark:text-slate-400 text-left px-2 py-1.5 border-b border-slate-200 dark:border-slate-800 max-md:px-1.5;
   }
   .tbl td {
-    @apply px-2 py-1.5 border-b border-slate-100 text-[11.5px] max-md:px-1.5;
+    @apply px-2 py-1.5 border-b border-slate-100 dark:border-slate-800/80 text-[11.5px] max-md:px-1.5;
   }
   .tbl .r {
     @apply text-right;
@@ -432,4 +442,23 @@
     height: 36px;
     line-height: 36px;
   }
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.76) invert(1) contrast(1.08) hue-rotate(180deg) saturate(0.85);
+}
+.dark .leaflet-bar a {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+.dark .leaflet-bar a:hover {
+  background-color: #1e293b;
+}
+.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.8);
+  color: #94a3b8;
+}
+.dark .leaflet-control-attribution a {
+  color: #60a5fa;
 }

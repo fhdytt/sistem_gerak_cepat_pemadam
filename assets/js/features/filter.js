@@ -13,4 +13,4 @@ export async function initFilter() {
 async function loadKec(kec, kel) { fillSelect($("#f-kec"), await getKecamatan($("#f-kota").value), kec); await loadKel(kel); }
 async function loadKel(kel) { fillSelect($("#f-kel"), await getKelurahanList($("#f-kota").value, $("#f-kec").value), kel); }
 export const getAlamat = () => ({ kota: $("#f-kota").value, kecamatan: $("#f-kec").value, kelurahan: $("#f-kel").value, jalan: $("#f-jalan").value,
-  patokan_jenis: $("#f-pjenis").value, patokan_detail: $("#f-pdetail").value });
+  rt: $("#f-rt").value.trim(), rw: $("#f-rw").value.trim(), titik_kenal: $("#f-titik-kenal").value.trim() });

@@ -35,7 +35,7 @@ export function donut(pct, label, sub) {
   const R = 46, C = 2 * Math.PI * R, d = (Math.max(0, Math.min(100, pct)) / 100) * C;
   return `<svg viewBox="0 0 120 120" class="donut"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#fee2e2" stroke-width="14"/>
     <circle cx="60" cy="60" r="${R}" fill="none" stroke="#15803d" stroke-width="14" stroke-dasharray="${d} ${C - d}" transform="rotate(-90 60 60)" stroke-linecap="butt"/>
-    <text x="60" y="58" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">${dec(pct)}%</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="#64748b">${esc(label)}</text></svg>
+    <text x="60" y="58" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">${dec(pct)}%</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="var(--muted)">${esc(label)}</text></svg>
     <div class="donut-sub">${sub}</div>`;
 }
 
@@ -51,14 +51,14 @@ export function scatter(points) {
   const maxY = Math.max(10, ...points.map((p) => p.kejadian)), iw = W - m.l - m.r, ih = H - m.t - m.b;
   const X = (v) => m.l + (v / 100) * iw, Y = (v) => m.t + ih - (v / maxY) * ih;
   const dots = points.map((p) => `<circle cx="${X(p.p10_padat).toFixed(1)}" cy="${Y(p.kejadian).toFixed(1)}" r="3.3" fill="${KUADRAN_COLOR[p.kuadran] || "#94a3b8"}" fill-opacity=".72" stroke="#fff" stroke-width=".6"><title>${esc(titleCase(p.kelurahan))}: ${p.kejadian} kejadian, ${dec(p.p10_padat)}% jalan ≤10 mnt</title></circle>`).join("");
-  const xt = [0, 25, 50, 75, 100].map((v) => `<text x="${X(v)}" y="${H - 16}" text-anchor="middle" font-size="9.5" fill="#64748b">${v}%</text>`).join("");
-  const yt = [0, 0.25, 0.5, 0.75, 1].map((f) => { const v = Math.round(maxY * f); return `<text x="${m.l - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="9.5" fill="#64748b">${v}</text><line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eef2f7"/>`; }).join("");
+  const xt = [0, 25, 50, 75, 100].map((v) => `<text x="${X(v)}" y="${H - 16}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${v}%</text>`).join("");
+  const yt = [0, 0.25, 0.5, 0.75, 1].map((f) => { const v = Math.round(maxY * f); return `<text x="${m.l - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="9.5" fill="var(--muted)">${v}</text><line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid-line)"/>`; }).join("");
   return `<svg viewBox="0 0 ${W} ${H}" class="scatter">${yt}${xt}
     <rect x="${m.l}" y="${m.t}" width="${X(75) - m.l}" height="${Y(6) - m.t}" fill="#b91c1c" fill-opacity=".06"/>
     <line x1="${X(75)}" x2="${X(75)}" y1="${m.t}" y2="${m.t + ih}" stroke="#b91c1c" stroke-dasharray="4 3"/><line x1="${m.l}" x2="${W - m.r}" y1="${Y(6)}" y2="${Y(6)}" stroke="#b91c1c" stroke-dasharray="4 3"/>
     <text x="${X(75) - 4}" y="${m.t + 10}" text-anchor="end" font-size="9" fill="#b91c1c">Defisit ≥25% ←</text><text x="${W - m.r}" y="${Y(6) - 4}" text-anchor="end" font-size="9" fill="#b91c1c">Kejadian ≥6 ↑</text>
-    ${dots}<text x="${m.l + iw / 2}" y="${H - 2}" text-anchor="middle" font-size="10" fill="#334155">% jalan terjangkau ≤10 menit (lalu lintas padat)</text>
-    <text transform="translate(10 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle" font-size="10" fill="#334155">Kejadian 2025</text></svg>
+    ${dots}<text x="${m.l + iw / 2}" y="${H - 2}" text-anchor="middle" font-size="10" fill="var(--muted)">% jalan terjangkau ≤10 menit (lalu lintas padat)</text>
+    <text transform="translate(10 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle" font-size="10" fill="var(--muted)">Kejadian 2025</text></svg>
     <div class="lg">${Object.entries({ I: "I Kritis", II: "II Kerentanan spasial", III: "III Beban tinggi", IV: "IV Relatif terlayani" }).map(([k, t]) => `<span><i style="background:${KUADRAN_COLOR[k]}"></i>${t}</span>`).join("")}</div>`;
 }
 

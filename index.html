@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#162235">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#162235" id="meta-theme">
 <title>SIGAP - Sistem Gerak Cepat Pemadam</title>
+<script>if(localStorage.getItem("sigap-theme")==="dark")document.documentElement.classList.add("dark");</script>
 <link rel="icon" type="image/png" href="assets/images/LogoPemadam.png" />
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/main.css">
@@ -16,17 +17,17 @@
     <section id="center" class="flex-1 min-w-0 flex flex-col gap-2.5 overflow-y-auto max-[1100px]:overflow-visible">
       <div id="banner"></div>
       <div id="kpis" class="grid grid-cols-4 gap-2 max-[1100px]:grid-cols-2 max-md:gap-1.5 max-[600px]:grid-cols-1 max-md:grid-cols-2 max-[380px]:grid-cols-1"></div>
-      <div class="map-card relative bg-white border border-slate-200 rounded-[10px] flex flex-col flex-1 min-h-[380px] overflow-hidden shadow-xs max-md:min-h-[62dvh]">
-        <div class="map-head px-3 py-2.5 flex justify-between items-center gap-2 border-b border-slate-200 flex-wrap">
-          <b class="text-[12.5px] text-slate-900">Peta pengerahan</b>
-          <span class="text-slate-500 text-[10.5px] max-md:hidden">Garis tegas: Pos Utama · Garis putus: pos pendukung · Klik peta untuk memilih titik</span>
+      <div class="map-card relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[10px] flex flex-col flex-1 min-h-[380px] overflow-hidden shadow-xs max-md:min-h-[62dvh]">
+        <div class="map-head px-3 py-2.5 flex justify-between items-center gap-2 border-b border-slate-200 dark:border-slate-800 flex-wrap">
+          <b class="text-[12.5px] text-slate-900 dark:text-slate-100">Peta pengerahan</b>
+          <span class="text-slate-500 dark:text-slate-400 text-[10.5px] max-md:hidden">Garis tegas: Pos Utama · Garis putus: pos pendukung · Klik peta untuk memilih titik</span>
           <span class="tg flex gap-3 text-[11px] max-md:gap-4 max-md:text-xs">
             <label class="flex items-center gap-1 cursor-pointer max-md:py-1"><input type="checkbox" id="tg-pos" checked class="w-auto max-md:w-[18px] max-md:h-[18px]">Semua pos</label>
             <label class="flex items-center gap-1 cursor-pointer max-md:py-1"><input type="checkbox" id="tg-kel" class="w-auto max-md:w-[18px] max-md:h-[18px]">Prioritas kelurahan</label>
           </span>
         </div>
         <div id="map" class="flex-1 min-h-[300px] max-md:min-h-[320px]"></div>
-        <div class="map-foot px-3 py-1.5 border-t border-slate-200 text-[11px] flex gap-2.5 flex-wrap" id="map-foot"></div>
+        <div class="map-foot px-3 py-1.5 border-t border-slate-200 dark:border-slate-800 text-[11px] flex gap-2.5 flex-wrap" id="map-foot"></div>
       </div>
     </section>
     <aside id="right" class="w-[26%] min-w-[270px] max-w-[360px] overflow-y-auto max-[1100px]:w-full max-[1100px]:max-w-none max-[1100px]:overflow-visible"></aside>

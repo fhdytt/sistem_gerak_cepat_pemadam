@@ -31,12 +31,16 @@ export function renderDashboard(r) {
       <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 menit</span></div>
     </div>
   </div>`;
+  const isRescue = r.jenis_operasi === "penyelamatan";
+  const ambTxt = b.ambulans ? approx(b.ambulans.waktu_menit) : (r.butuh_ambulans === false ? "Tidak dikerahkan" : "-");
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="t">ETA terjauh</div><div class="v">${approx(r.eta.terjauh).replace(" menit", "")} <small>menit</small></div><div class="s">Pos pendukung terakhir tiba</div></div>
-    <div class="kpi"><div class="t">Mobil pompa</div><div class="v">${s.total_pompa} <small>dari target ${r.target_pompa}</small></div><div class="s">${s.pompa_utama} Pos Utama, ${s.pompa_pendukung} pendukung</div></div>
-    <div class="kpi"><div class="t">Unit dikerahkan</div><div class="v">${s.total_unit} <small>di ${s.jumlah_pos} pos</small></div><div class="s">${s.total_pompa} pompa, ${s.unit_pendukung} pendukung</div></div>
-    <div class="kpi"><div class="t">Ambulans & komando terdekat</div>
-      <div class="line"><span>Ambulans</span><b>${b.ambulans ? approx(b.ambulans.waktu_menit) : "-"}</b></div>
+    ${isRescue
+      ? `<div class="kpi"><div class="t">Mobil penyelamatan</div><div class="v">${s.total_rescue} <small>dari target ${r.target_rescue}</small></div><div class="s">${s.rescue_utama} Pos Utama, ${s.rescue_pendukung} pendukung</div></div>`
+      : `<div class="kpi"><div class="t">Mobil pompa</div><div class="v">${s.total_pompa} <small>dari target ${r.target_pompa}</small></div><div class="s">${s.pompa_utama} Pos Utama, ${s.pompa_pendukung} pendukung</div></div>`}
+    <div class="kpi"><div class="t">Unit dikerahkan</div><div class="v">${s.total_unit} <small>di ${s.jumlah_pos} pos</small></div><div class="s">${isRescue ? `${s.total_rescue} penyelamatan (${r.keparahan || "-"})` : `${s.total_pompa} pompa, ${s.unit_pendukung} pendukung`}</div></div>
+    <div class="kpi"><div class="t">Ambulans Damkar & komando</div>
+      <div class="line"><span>Ambulans</span><b>${ambTxt}</b></div>
       <div class="line"><span>Komando</span><b>${b.komando ? approx(b.komando.waktu_menit) : "-"}</b></div></div>`;
   const k = r.lokasi.kelurahan;
   $("#map-foot").innerHTML = k ? `<b>${esc(k.nama)}</b><span class="muted">${dec(k.pct_jalan_15mnt_padat)}% jalan terjangkau 15 menit saat padat</span>` : `<span class="muted">Titik di luar poligon kelurahan prioritas.</span>`;
