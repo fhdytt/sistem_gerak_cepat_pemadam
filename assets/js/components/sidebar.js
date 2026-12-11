@@ -11,11 +11,11 @@ export function mountSidebar() {
       <label class="f">Kota</label><select id="f-kota"></select>
       <label class="f">Kecamatan</label><select id="f-kec"></select>
       <label class="f">Kelurahan</label><select id="f-kel"></select>
-      <label class="f">Alamat lengkap</label><input id="f-jalan" list="dl-jalan" value="${DEFAULTS.jalan}" placeholder="mis. Jl. Meruya Ilir No. 12" autocomplete="off"><datalist id="dl-jalan"></datalist>
       <div class="grid grid-cols-2 gap-2">
-        <div><label class="f">RT</label><input id="f-rt" placeholder="mis. 001" maxlength="5"></div>
-        <div><label class="f">RW</label><input id="f-rw" placeholder="mis. 002" maxlength="5"></div>
+      <div><label class="f">RT</label><input id="f-rt" placeholder="mis. 001" maxlength="5"></div>
+      <div><label class="f">RW</label><input id="f-rw" placeholder="mis. 002" maxlength="5"></div>
       </div>
+      <label class="f">Alamat lengkap</label><input id="f-jalan" list="dl-jalan" value="${DEFAULTS.jalan}" placeholder="mis. Jl. Meruya Ilir No. 12" autocomplete="off"><datalist id="dl-jalan"></datalist>
       <label class="f">Titik kenal</label><input id="f-titik-kenal" placeholder="mis. Depan Pasar / Masjid">
     </div>
 
@@ -58,11 +58,11 @@ export function mountSidebar() {
       </div>
       <div id="keparahan-info" class="text-slate-500 dark:text-slate-400 text-[10.5px] mt-1">Skala berat: target tinggi + siaga Ambulans Damkar.</div>
 
-      <label class="f">Target mobil pompa (Pusat)</label>
+      <label class="f">Target mobil pompa</label>
       <div class="seg" id="seg-pompa">${[1,2,3,4,5,6,7,8].map((n) => `<button data-v="${n}" class="${n === 5 ? "on" : ""}">${n}</button>`).join("")}</div>
     </div>
 
-    <div id="box-penyelamatan" class="hidden mt-2 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+    <div id="box-penyelamatan" class="hidden mt-2 p-2.5 rounded-lg bg-slate-50 dark:bg-[#222f49]/70 border border-slate-200 dark:border-[#30405c]">
       <label class="f !mt-0">Jenis penyelamatan</label>
       <select id="f-objek-rescue"><option value="penyelamatan_umum">Evakuasi / penyelamatan umum</option></select>
       <div id="objek-rescue-info" class="text-slate-500 dark:text-slate-400 text-[10.5px] mt-1"></div>

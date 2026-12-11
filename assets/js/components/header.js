@@ -13,7 +13,7 @@ function syncThemeBtn() {
     btn.title = isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap (Command Center)";
   }
   const meta = $("#meta-theme");
-  if (meta) meta.setAttribute("content", isDark ? "#0b1120" : "#162235");
+  if (meta) meta.setAttribute("content", isDark ? "#111827" : "#162235");
 }
 
 export function mountHeader() {

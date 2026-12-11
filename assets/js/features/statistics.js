@@ -46,22 +46,22 @@ function render(s, kota) {
     ${kpi("Mobil pompa baik", `${a.pompa_baik}<small>/${a.total_pompa}</small>`, `${a.jumlah_pos} pos, ${a.pos_tanpa_pompa_baik} tanpa pompa baik`)}
   </div>
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(380px,1fr))] gap-3 items-start max-md:grid-cols-1">
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(380px,1fr))] gap-3 items-stretch max-md:grid-cols-1">
     ${panel("Kejadian per bulan", C.columns(s.kejadian_per_bulan, { peak: s.bulan_puncak }), "Bulan puncak ditandai merah")}
     ${panel("Peta panas kejadian: kota × bulan", C.heatmap(s.heatmap))}
   </div>
 
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3 items-start max-md:grid-cols-1">
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-3 items-stretch max-md:grid-cols-1">
     ${panel("Kesiapan armada", C.donut(a.kesiapan_pct, "unit baik", `<b>${a.unit_baik}</b> baik · <b style="color:#dc2626">${a.unit_rusak}</b> rusak`))}
     ${panel("Armada per klasifikasi", C.stacked(a.per_klasifikasi))}
     ${panel("Jenis kendaraan terbanyak", C.stacked(a.per_jenis))}
   </div>
 
 
-  <div class="grid grid-cols-[repeat(auto-fit,minmax(380px,1fr))] gap-3 items-start max-md:grid-cols-1">
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(380px,1fr))] gap-3 items-stretch max-md:grid-cols-1">
     ${panel("10 kelurahan dengan kejadian terbanyak", C.hbars(s.kelurahan_teratas.map((r) => ({ ...r, nama: C.titleCase(r.kelurahan) })), "nama", "jumlah"))}
-    ${panel("Kecamatan dengan kejadian terbanyak", C.hbars(s.kecamatan_teratas.map((r) => ({ ...r, nama: C.titleCase(r.kecamatan) })), "nama", "jumlah", { color: "var(--red-d)" }))}
+    ${panel("Kecamatan dengan kejadian terbanyak", C.hbars(s.kecamatan_teratas.map((r) => ({ ...r, nama: C.titleCase(r.kecamatan) })), "nama", "jumlah", { color: "var(--chart-red)" }))}
   </div>`;
   $("#st-kota").addEventListener("change", (e) => load(e.target.value || undefined));
 }

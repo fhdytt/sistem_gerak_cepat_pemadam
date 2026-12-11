@@ -6,7 +6,7 @@ import { KUADRAN_COLOR } from "../config.js";
 export const shortKota = (k) => String(k).replace("KOTA ADM. ", "").replace("KAB. ADM. ", "").replace("JAKARTA ", "Jak. ");
 export const titleCase = (s) => String(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
-export function hbars(rows, label, val, { color = "var(--navy)", fmt = num, labelW = 150 } = {}) {
+export function hbars(rows, label, val, { color = "var(--chart-bar)", fmt = num, labelW = 150 } = {}) {
   const max = Math.max(1, ...rows.map((r) => r[val]));
   return `<div class="bars">${rows.map((r) => `<div class="bar"><span class="n" style="width:${labelW}px" title="${esc(r[label])}">${esc(r[label])}</span>
     <div style="width:${(r[val] / max) * 52}%;background:${color}"></div><b>${fmt(r[val])}</b></div>`).join("")}</div>`;
@@ -14,7 +14,7 @@ export function hbars(rows, label, val, { color = "var(--navy)", fmt = num, labe
 
 export function columns(rows, { peak } = {}) {
   const max = Math.max(1, ...rows.map((r) => r.jumlah));
-  return `<div class="cols">${rows.map((r) => `<div class="c"><span>${r.jumlah}</span><div style="height:${(r.jumlah / max) * 110}px;background:${r.bulan === peak ? "var(--red-d)" : "var(--navy)"}"></div><span>${bulan[r.bulan - 1]}</span></div>`).join("")}</div>`;
+  return `<div class="cols">${rows.map((r) => `<div class="c"><span>${r.jumlah}</span><div style="height:${(r.jumlah / max) * 110}px;background:${r.bulan === peak ? "var(--chart-red)" : "var(--chart-bar)"}"></div><span>${bulan[r.bulan - 1]}</span></div>`).join("")}</div>`;
 }
 
 export function heatmap(rows) {
@@ -24,7 +24,7 @@ export function heatmap(rows) {
     <tbody>${rows.map((r) => `<tr><th>${esc(shortKota(r.kota))}</th>${r.bulan.map(cell).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-export function groupedBars(rows, a, b, { labelA, labelB, colorA = "#94a3b8", colorB = "var(--navy)" }) {
+export function groupedBars(rows, a, b, { labelA, labelB, colorA = "#94a3b8", colorB = "var(--chart-bar)" }) {
   return `<div class="gb">${rows.map((r) => `<div class="gb-row"><span class="n">${esc(shortKota(r.kota))}</span><div class="gb-bars">
       <div title="${labelA}"><i style="width:${r[a]}%;background:${colorA}"></i><b>${dec(r[a])}%</b></div>
       <div title="${labelB}"><i style="width:${r[b]}%;background:${colorB}"></i><b>${dec(r[b])}%</b></div></div></div>`).join("")}
