@@ -11,7 +11,7 @@ import { initMap, map } from "./map/map_ini.js";
 import { mountLayers, layers } from "./map/map_layers.js";
 import { renderPosLain, renderDeployed } from "./map/node_layer.js";
 import { renderRoutes, setIncident } from "./map/route_layer.js";
-import { renderKelurahanPrioritas, renderBatasKelurahan } from "./map/edge_layer.js";
+import { renderKelurahanPrioritas } from "./map/edge_layer.js";
 import { fitToDispatch, bindToggle, onMapClick } from "./map/map_control.js";
 import { hitungPengerahan } from "./api/dispatch_api.js";
 import { getPos, getKelurahan, getObjek } from "./api/map_api.js";
@@ -74,7 +74,6 @@ function showResult(r) {
   setPoint(lat, lon);
   const ids = new Set(r.gelombang.map((g) => g.pos_id));
   renderPosLain(state.pos, ids); renderDeployed(r.gelombang, r.bantuan, r.unit_khusus); renderRoutes(r.gelombang, r.unit_khusus);
-  renderBatasKelurahan(r.lokasi.kelurahan?.geometry);
   renderDashboard(r); renderPanel(r); fitToDispatch(lat, lon, r.gelombang, r.unit_khusus);
   const kel = r.lokasi.kelurahan?.nama || "-";
   state.log.unshift({ waktu: jam(), kel, ok: r.spm.memenuhi, label: r.spm.label });
@@ -95,11 +94,11 @@ async function initObjek() {
     const info = () => {
       const o = fireList.find((x) => x.kode === sel.value);
       $("#box-kendaraan-terbakar").classList.toggle("hidden", sel.value !== "kebakaran_kendaraan");
-      $("#objek-info").textContent = o?.kebutuhan.length ? `Unit khusus dicari: ${o.kebutuhan.join(", ")}` : "";
+      $("#objek-info").textContent = o?.kebutuhan.length ? `Unit khusus: ${o.kebutuhan.join(", ")}` : "";
     };
     const infoR = () => {
       const o = rescueList.find((x) => x.kode === selR.value);
-      $("#objek-rescue-info").textContent = o?.kebutuhan.length ? `Unit khusus dicari: ${o.kebutuhan.join(", ")}` : "";
+      $("#objek-rescue-info").textContent = o?.kebutuhan.length ? `Unit khusus: ${o.kebutuhan.join(", ")}` : "";
     };
     sel.addEventListener("change", info); info();
     selR.addEventListener("change", infoR); infoR();
