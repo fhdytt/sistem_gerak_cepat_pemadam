@@ -9,7 +9,7 @@
   "MOBIL PENDORONG ASAP": "Smoke_Removal.jpg",
   "MOBIL PEMADAM KEBAKARAN BUSA": "HeavyFoam.jpg",
   "MOBIL SELANG KEBAKARAN": "Mobil_Selang.jpg",
-  "MOBIL PENDUKUNG PENYELAMATAN": "Light_Rescue.jpg",
+  "MOBIL PENYELAMATAN BANGUNAN RUNTUH": "Mobil_Pendukung_Penyelamatan.png",
   "MOBIL MERIAM AIR": "FastAtack.jpg",
   "MOBIL PENYELAMATAN BERAT DAN SEDANG": "Medium_Rescue.png",
   "MOBIL KOMANDO": "Mobil_Komando.png",
@@ -17,5 +17,6 @@
   "MOBIL PEMADAM KEBAKARAN BUSA BERTEKANAN TINGGI": "HeavyFoam.jpg",
   "MOBIL PENDOBRAK": "Strong_Arm_Unit.png",
   "MOBIL PENGISIAN ALAT PELINDUNG PERNAFASAN (SCBA)" : "Mobil_SCBA.jpg",
-  "MOBIL PENYELAMATAN BANGUNAN RUNTUH": "Medium_Rescue.png"
+  "MOBIL PENYELAMATAN BERAT": "Medium_Rescue.png",
+  "UNIT ROBOT PEMADAM KEBAKARAN": "Unit_Robot_Pemadam_Kebakaran.png"
 }
