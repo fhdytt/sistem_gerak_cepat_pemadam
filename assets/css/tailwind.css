@@ -269,20 +269,23 @@
     @apply inline-flex items-center gap-1.5 whitespace-nowrap;
   }
   .mk-badge .n {
-    @apply bg-navy text-white border-2 border-white rounded-full w-[21px] h-[21px] leading-[17px] text-center font-bold text-[10.5px] shadow-md;
+    @apply bg-navy dark:bg-sky-500 text-white border-2 border-white rounded-full w-[21px] h-[21px] leading-[17px] text-center font-bold text-[10.5px] shadow-md;
   }
   .mk-badge .l {
-    @apply text-navy font-bold text-[10.5px];
+    @apply text-navy dark:text-sky-200 font-bold text-[10.5px];
     text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+  }
+  .dark .mk-badge .l {
+    text-shadow: 0 0 4px #0f172a, 0 0 4px #0f172a;
   }
   .mk-sup .n {
     @apply rounded-[3px] w-[17px] h-[17px] leading-[14px] text-[9.5px];
   }
   .mk-khusus .n {
-    @apply bg-amber-600;
+    @apply bg-amber-600 dark:bg-amber-500;
   }
   .mk-khusus .l {
-    @apply text-amber-800;
+    @apply text-amber-800 dark:text-amber-300;
   }
   .mk-inc {
     @apply relative w-[22px] h-[22px] rounded-full bg-fire/25 flex items-center justify-center;
@@ -441,6 +444,17 @@
   }
 }
 
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 @keyframes live-pulse {
   0%,
   100% {
@@ -505,6 +519,32 @@
 }
 .dark .leaflet-control-attribution a {
   color: #60a5fa;
+}
+
+/* Route & legend contrast in Dark Mode */
+.lg-utama {
+  background: #162235;
+}
+.dark .lg-utama {
+  background: #22d3ee;
+}
+.dark .leaflet-overlay-pane path.route-utama {
+  stroke: #22d3ee !important;
+  stroke-width: 5.5px !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.85));
+}
+.dark .leaflet-overlay-pane path.route-pendukung {
+  stroke: #f8fafc !important;
+  stroke-width: 3.5px !important;
+  stroke-opacity: 0.95 !important;
+  filter: drop-shadow(0 0 3px rgba(15, 23, 42, 0.95));
+}
+.dark .leaflet-overlay-pane path.route-khusus {
+  stroke: #fbbf24 !important;
+  stroke-width: 3.5px !important;
+  stroke-opacity: 1 !important;
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.85));
 }
 
 /* Custom slim scrollbar matching Light & Dark theme */
