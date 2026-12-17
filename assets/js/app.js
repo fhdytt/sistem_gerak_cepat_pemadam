@@ -6,6 +6,7 @@ import { esc } from "./utils/helpers.js";
 import { mountHeader } from "./components/header.js";
 import { mountSidebar } from "./components/sidebar.js";
 import { mountMobileNav, goTab, isMobile } from "./components/mobile_nav.js";
+import { showGuideModal } from "./components/guide_modal.js";
 import { withLoading } from "./components/loading.js";
 import { initMap, map } from "./map/map_ini.js";
 import { mountLayers, layers } from "./map/map_layers.js";
@@ -106,7 +107,7 @@ async function initObjek() {
 }
 
 async function main() {
-  mountHeader(); mountMobileNav(); mountSidebar(); initMap(); mountLayers(); renderEmptyDashboard(); renderEmptyPanel(); initStatistics();
+  mountHeader(); mountMobileNav(); mountSidebar(); showGuideModal(); initMap(); mountLayers(); renderEmptyDashboard(); renderEmptyPanel(); initStatistics();
   seg("seg-metode", (v) => { state.metode = v; $("#box-alamat").classList.toggle("hidden", v !== "alamat"); $("#box-koordinat").classList.toggle("hidden", v === "alamat"); });
   seg("seg-operasi", (v) => {
     state.operasi = v;
